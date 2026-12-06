@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy readme-pagespeed-insights to the homelab k3s cluster.
-# The image is built by .github/workflows/image.yml on every push to master and
+# The image is built by .github/workflows/image.yml on every push to main and
 # published as ghcr.io/nouverse-tech/readme-pagespeed-insights:latest, so this
 # only applies the manifest and restarts the deployment to pull the newest image.
 # Needs kubectl with access to the cluster.
