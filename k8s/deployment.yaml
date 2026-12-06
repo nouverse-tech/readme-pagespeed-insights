@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: readme-pagespeed-insights
-  namespace: default
+  namespace: side-projects
   labels:
     app: readme-pagespeed-insights
 spec:
@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: app
-          image: readme-pagespeed-insights:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/nouverse-tech/readme-pagespeed-insights:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
               name: http
@@ -30,7 +30,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: readme-pagespeed-insights-service
-  namespace: default
+  namespace: side-projects
 spec:
   selector:
     app: readme-pagespeed-insights
@@ -43,7 +43,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: readme-pagespeed-insights-ingress
-  namespace: default
+  namespace: side-projects
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
